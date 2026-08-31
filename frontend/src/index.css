@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-ivory: #f7f3ee;
+    --bg-warm: #f4efe9;
+    --panel: rgba(255, 255, 255, 0.8);
+    --panel-strong: #fffdfb;
+    --line: #e8dfd5;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --brand: #5d5bd2;
+    --brand-soft: #efe9ff;
+    --accent: #d6a95d;
+    --sage: #3e7765;
+    --shadow-soft: 0 18px 40px rgba(31, 41, 55, 0.08);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: linear-gradient(180deg, #f6f1eb 0%, #f8fafc 38%, #f5f3ef 100%);
+    color: var(--text);
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.5;
+    selection-background-color: #6d5efc;
+    selection-color: #ffffff;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    letter-spacing: -0.03em;
+  }
+}
+
+.light-cyber-bg {
+  background-color: var(--bg-ivory);
+  background-image:
+    radial-gradient(at top left, rgba(93, 91, 210, 0.08), transparent 35%),
+    radial-gradient(at bottom right, rgba(62, 119, 101, 0.08), transparent 26%),
+    linear-gradient(rgba(31, 41, 55, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(31, 41, 55, 0.02) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 38px 38px, 38px 38px;
+}
+
+.glass-panel-light {
+  background: var(--panel);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(220, 211, 201, 0.9);
+  box-shadow: var(--shadow-soft);
+}
+
+.glass-card-light {
+  background: var(--panel-strong);
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 20px rgba(15, 23, 42, 0.04);
+}
+
+.glass-card-light:hover {
+  border-color: rgba(93, 91, 210, 0.4);
+  box-shadow: 0 16px 30px -12px rgba(93, 91, 210, 0.18), 0 8px 16px rgba(31, 41, 55, 0.04);
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #f0eae4;
+}
+::-webkit-scrollbar-thumb {
+  background: #cabcae;
+  border-radius: 9999px;
+  border: 1px solid #efe8e0;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9a8d7a;
+}
+
+@keyframes light-radar-pulse {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.03);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(0.96);
+    opacity: 0.9;
+  }
+}
+
+.animate-light-radar {
+  animation: light-radar-pulse 2.5s ease-in-out infinite;
+}

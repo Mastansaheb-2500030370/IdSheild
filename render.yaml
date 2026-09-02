@@ -1,11 +1,33 @@
 services:
+  # Backend API - Python FastAPI
   - type: web
     name: idsheild-backend
     runtime: python
     pythonVersion: 3.13
+    rootDir: backend
     buildCommand: pip install -r requirements.txt
     startCommand: python -m uvicorn main:app --host 0.0.0.0 --port $PORT
-    rootDir: backend
+    healthCheckPath: /api/health
+    buildFilter:
+      paths:
+        - backend/**
     envVars:
       - key: PYTHON_VERSION
         value: 3.13
+
+  # Frontend Dashboard - React/Vite Static Site
+  - type: web
+    name: idsheild-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    buildFilter:
+      paths:
+        - frontend/**
+    envVars:
+      - key: VITE_API_URL
+        fromService:
+          name: idsheild-backend
+          type: web
+          envVarKey: RENDER_EXTERNAL_HOSTNAME

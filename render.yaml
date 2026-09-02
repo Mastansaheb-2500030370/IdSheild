@@ -21,13 +21,10 @@ services:
     runtime: static
     rootDir: frontend
     buildCommand: npm install && npm run build
-    staticPublishPath: ./dist
+    staticPublishPath: dist
     buildFilter:
       paths:
         - frontend/**
     envVars:
       - key: VITE_API_URL
-        fromService:
-          name: idsheild-backend
-          type: web
-          envVarKey: RENDER_EXTERNAL_HOSTNAME
+        value: https://idsheild-backend.onrender.com
